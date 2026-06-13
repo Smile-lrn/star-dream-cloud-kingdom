@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星梦奇缘 · 第2集：云婆婆的星光茶</title>
+  <style>
+    @font-face { font-family:'Lora'; src:url('../comic-project-plan/_shared/fonts/Lora-Regular.ttf') format('truetype'); font-weight:400; }
+    @font-face { font-family:'Lora'; src:url('../comic-project-plan/_shared/fonts/Lora-Bold.ttf') format('truetype'); font-weight:700; }
+    @font-face { font-family:'WorkSans'; src:url('../comic-project-plan/_shared/fonts/WorkSans-Regular.ttf') format('truetype'); font-weight:400; }
+    @font-face { font-family:'WorkSans'; src:url('../comic-project-plan/_shared/fonts/WorkSans-Bold.ttf') format('truetype'); font-weight:700; }
+  </style>
+  <style>
+    :root { --bg:#FFF9F5; --bg2:#FFF0E8; --ink:#2D1B0E; --muted:#8B7355; --rule:#E8D5C4; --accent:#E8734A; --accent2:#6B9FD4; --font:'WorkSans','Noto Sans CJK SC',sans-serif; --font-serif:'Lora','Noto Sans CJK SC',serif; --max:960px; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;scroll-behavior:smooth}
+    body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.8;padding:0}
+
+    .hero{position:relative;width:100%;min-height:480px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.5) saturate(1.2)}
+    .hero-content{position:relative;z-index:2;padding:3rem 2rem}
+    .hero-content .ep-badge{display:inline-block;background:var(--accent);color:#fff;padding:0.3rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;margin-bottom:1rem}
+    .hero-content h1{font-family:var(--font-serif);font-size:2.5rem;font-weight:700;letter-spacing:0.05em;margin-bottom:0.5rem;text-shadow:0 2px 20px rgba(0,0,0,0.5)}
+    .hero-content .subtitle{font-size:1rem;opacity:0.85;letter-spacing:0.1em}
+
+    article.page{max-width:var(--max);margin:0 auto;padding:3rem 2rem}
+    section{margin-bottom:3rem}
+    h2{font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:1.5rem;padding-bottom:0.5rem;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:0.75rem}
+    h2 .num{font-family:var(--font);font-size:0.8rem;font-weight:700;color:#fff;background:var(--accent);border-radius:50%;width:1.8rem;height:1.8rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    h3{font-size:1.15rem;font-weight:700;color:var(--accent2);margin:2rem 0 1rem;padding-left:0.75rem;border-left:3px solid var(--accent2)}
+    h4{font-size:1rem;font-weight:700;color:var(--ink);margin:1.5rem 0 0.75rem}
+    p{margin-bottom:1rem}
+
+    .info-bar{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0 2rem}
+    .info-bar span{font-size:0.8rem;color:var(--muted);background:var(--bg2);padding:0.3rem 0.8rem;border-radius:6px;border:1px solid var(--rule)}
+
+    .novel-text{font-size:1rem;line-height:2}
+    .novel-text p{text-indent:2em;margin-bottom:1.2rem}
+    .novel-text .dialog{text-indent:0;padding:0.5rem 1rem;margin:0.8rem 0;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 8px 8px 0;font-style:italic}
+    .novel-text .narration{color:var(--muted);font-style:italic}
+
+    .img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin:2rem 0}
+    .img-grid figure{margin:0}
+    .img-grid img{width:100%;border-radius:10px;border:1px solid var(--rule)}
+    .img-grid figcaption{font-size:0.8rem;color:var(--muted);text-align:center;margin-top:0.5rem}
+
+    .comic-page{margin:2.5rem 0;border-radius:12px;overflow:hidden;border:2px solid var(--accent2);background:#fff}
+    .comic-page img{width:100%;display:block}
+    .comic-page figcaption{font-size:0.85rem;color:var(--accent2);text-align:center;padding:0.75rem;background:var(--bg2);font-weight:600}
+
+    .shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+    .shot-card{border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#fff;transition:transform 0.2s,box-shadow 0.2s}
+    .shot-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+    .shot-card img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+    .shot-card .shot-info{padding:0.6rem 0.8rem;background:var(--bg2);border-top:1px solid var(--rule)}
+    .shot-card .shot-num{font-size:0.7rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em}
+    .shot-card .shot-desc{font-size:0.78rem;color:var(--muted);margin-top:0.2rem}
+    .scene-title{font-size:1.1rem;font-weight:700;color:var(--accent2);margin:1.5rem 0 0.75rem;padding:0.5rem 1rem;background:var(--bg2);border-left:4px solid var(--accent2);border-radius:0 8px 8px 0}
+
+    .scene-img{margin:2rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+    .scene-img img{width:100%;display:block}
+    .scene-img figcaption{font-size:0.85rem;color:var(--muted);text-align:center;padding:0.75rem;background:var(--bg2)}
+
+    .table-wrap{overflow-x:auto;overflow-y:auto;max-height:600px;margin:1.5rem 0;border:1px solid var(--rule);border-radius:10px}
+    table{width:100%;border-collapse:collapse;font-size:0.88rem}
+    thead{position:sticky;top:0;z-index:1}
+    th{background:var(--accent);color:#fff;padding:0.7rem 0.8rem;text-align:left;font-weight:600;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em}
+    td{padding:0.7rem 0.8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+    tr:nth-child(even){background:var(--bg2)}
+
+    .divider{text-align:center;margin:3rem 0;color:var(--rule);font-size:1.5rem;letter-spacing:0.5rem}
+    mark.key{background:none;color:var(--accent);font-weight:600}
+    blockquote{border-left:4px solid var(--accent);background:var(--bg2);padding:1rem 1.5rem;margin:1.5rem 0;border-radius:0 10px 10px 0;font-style:italic;color:var(--muted)}
+    blockquote p{margin:0;color:var(--muted)}
+
+    .article-card{background:var(--bg2);border:1px solid var(--rule);border-radius:16px;padding:2rem;margin:2rem 0}
+    .article-card h3{border-left:none;padding-left:0;margin-top:0}
+
+    footer{background:var(--bg2);border-top:1px solid var(--rule);padding:2rem;text-align:center;color:var(--muted);font-size:0.85rem;margin-top:3rem}
+
+    @media(max-width:768px){.hero-content h1{font-size:1.8rem}article.page{padding:2rem 1rem}.img-grid{grid-template-columns:1fr}.shot-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.hero-content h1{font-size:1.4rem}.shot-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="assets/illust02_granny_cottage.jpg" alt="第2集封面">
+  <div class="hero-content">
+    <div class="ep-badge">EPISODE 02</div>
+    <h1>云婆婆的星光茶</h1>
+    <div class="subtitle">星梦奇缘 · 穿越云之国</div>
+  </div>
+</div>
+
+<article class="page">
+
+  <div class="info-bar">
+    <span>场景：水晶森林深处 · 云婆婆小屋</span>
+    <span>总页数：38页</span>
+    <span>镜头数：约220个</span>
+    <span>情绪曲线：温暖 → 好奇 → 震撼 → 温暖 → 担忧 → 坚定</span>
+  </div>
+
+  <!-- ====== 场景漫画（单镜头逐格） ====== -->
+  <section id="scene-comics">
+    <h2><span class="num">1</span> 场景漫画</h2>
+    <p>以下为第2集三个核心场景的分镜漫画，采用单镜头逐格展示，确保每个镜头画面完整、角色一致、镜头衔接流畅。</p>
+
+    <div class="scene-title">场景一：前往云婆婆小屋 — 咪咪带路穿越水晶森林</div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="assets/s01_shot01_forest_twilight.jpg" alt="镜头1：水晶森林暮色">
+        <div class="shot-info"><div class="shot-num">镜头 1/6 · 大远景</div><div class="shot-desc">水晶森林暮色全景，天幕星光闪烁</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s01_shot02_mimi_leads.jpg" alt="镜头2：咪咪带路">
+        <div class="shot-info"><div class="shot-num">镜头 2/6 · 中景</div><div class="shot-desc">咪咪走在前面，像一盏小小的灯笼</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s01_shot03_xiaomeng_follows.jpg" alt="镜头3：小梦跟随">
+        <div class="shot-info"><div class="shot-num">镜头 3/6 · 全景</div><div class="shot-desc">小梦跟在咪咪身后，踩着发光苔藓</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s01_shot04_mimi_looks_back.jpg" alt="镜头4：咪咪回头">
+        <div class="shot-info"><div class="shot-num">镜头 4/6 · 近景</div><div class="shot-desc">咪咪回头，金色大眼映着小梦身影</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s01_shot05_distant_light.jpg" alt="镜头5：远处光芒">
+        <div class="shot-info"><div class="shot-num">镜头 5/6 · 远景</div><div class="shot-desc">水晶树变稀疏，前方出现橘黄色光芒</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s01_shot06_cottage_appears.jpg" alt="镜头6：小木屋出现">
+        <div class="shot-info"><div class="shot-num">镜头 6/6 · 全景</div><div class="shot-desc">温暖的小木屋出现在两棵水晶树之间</div></div>
+      </div>
+    </div>
+
+    <div class="scene-title">场景二：星光茶与古老传说 — 云之国的秘密</div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="assets/s02_shot01_granny_door.jpg" alt="镜头1：云婆婆开门">
+        <div class="shot-info"><div class="shot-num">镜头 1/6 · 中景</div><div class="shot-desc">木门打开，云婆婆出现在门口</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s02_shot02_granny_welcome.jpg" alt="镜头2：云婆婆微笑">
+        <div class="shot-info"><div class="shot-num">镜头 2/6 · 近景</div><div class="shot-desc">云婆婆弯腰微笑，充满慈爱</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s02_shot03_xiaomeng_nervous.jpg" alt="镜头3：小梦紧张">
+        <div class="shot-info"><div class="shot-num">镜头 3/6 · 中景</div><div class="shot-desc">小梦紧张后退，咪咪蹭她安慰</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s02_shot04_interior.jpg" alt="镜头4：屋内全貌">
+        <div class="shot-info"><div class="shot-num">镜头 4/6 · 全景</div><div class="shot-desc">温暖的小木屋内部，星空天花板</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s02_shot05_starlight_tea.jpg" alt="镜头5：星光茶">
+        <div class="shot-info"><div class="shot-num">镜头 5/6 · 特写</div><div class="shot-desc">星光茶倒入杯中，蓝白光点旋转</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s02_shot06_xiaomeng_drinks.jpg" alt="镜头6：小梦品茶">
+        <div class="shot-info"><div class="shot-num">镜头 6/6 · 近景</div><div class="shot-desc">小梦小心翼翼抿了一口，满眼惊喜</div></div>
+      </div>
+    </div>
+
+    <div class="scene-title">场景三：星之光的觉醒 — 暗雾逼近，小梦的决心</div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="assets/s03_shot01_granny_serious.jpg" alt="镜头1：云婆婆认真">
+        <div class="shot-info"><div class="shot-num">镜头 1/6 · 中景</div><div class="shot-desc">云婆婆认真讲述星之光的秘密</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s03_shot02_starlight_emerges.jpg" alt="镜头2：星之光浮现">
+        <div class="shot-info"><div class="shot-num">镜头 2/6 · 特写</div><div class="shot-desc">小梦手背浮现蓝白色星形图案</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s03_shot03_mimi_excited.jpg" alt="镜头3：咪咪兴奋">
+        <div class="shot-info"><div class="shot-num">镜头 3/6 · 中景</div><div class="shot-desc">咪咪兴奋蹦跳，金色月牙发光</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s03_shot04_dark_mist_window.jpg" alt="镜头4：窗外暗雾">
+        <div class="shot-info"><div class="shot-num">镜头 4/6 · 中景</div><div class="shot-desc">窗外暗雾逼近，水晶树失去光泽</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s03_shot05_xiaomeng_fear.jpg" alt="镜头5：小梦恐惧">
+        <div class="shot-info"><div class="shot-num">镜头 5/6 · 近景</div><div class="shot-desc">小梦看着暗雾，心中恐惧挣扎</div></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/s03_shot06_determination.jpg" alt="镜头6：小梦的决心">
+        <div class="shot-info"><div class="shot-num">镜头 6/6 · 中近景</div><div class="shot-desc">小梦深吸气，目光坚定说出决心</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- ====== 关键场景插图 ====== -->
+  <section id="illustrations">
+    <h2><span class="num">2</span> 关键场景插图</h2>
+
+    <div class="img-grid">
+      <figure>
+        <img src="assets/illust01_mimi_leads_way.jpg" alt="咪咪带路">
+        <figcaption>咪咪带路穿过水晶森林</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust02_granny_cottage.jpg" alt="发现小木屋">
+        <figcaption>发现温暖的小木屋</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust03_granny_welcome.jpg" alt="云婆婆迎接">
+        <figcaption>云婆婆在门口迎接</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust04_starlight_tea.jpg" alt="星光茶">
+        <figcaption>温暖的星光茶</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust05_legend_story.jpg" alt="古老传说">
+        <figcaption>云之国的古老传说</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust06_starlight_power.jpg" alt="星之光觉醒">
+        <figcaption>星之光觉醒</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust07_dark_mist_shadow.jpg" alt="暗雾逼近">
+        <figcaption>窗外逼近的暗雾</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/illust08_determination.jpg" alt="小梦的决心">
+        <figcaption>小梦的决心</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- ====== 漫画小说 ====== -->
+  <section id="novel">
+    <h2><span class="num">3</span> 漫画小说</h2>
+    <div class="novel-text">
+
+      <h3>场景一：前往小屋</h3>
+      <p>水晶森林的暮色渐渐浓了。紫蓝色的天幕上开始出现一些细碎的光点，像是有人在巨大的画布上撒了一把碎钻。那些光点缓缓移动，偶尔闪烁一下，仿佛在呼吸。</p>
+      <p class="narration">咪咪走在前面，圆滚滚的身体在水晶树之间灵巧地穿梭。它头顶的叶子天线一晃一晃的，发出淡淡的绿色荧光，像一盏小小的灯笼，照亮脚下的路。</p>
+      <p>小梦紧紧跟在咪咪身后，小心翼翼地踩着地面上柔软的发光苔藓。水晶树在暮色中折射出更加柔和的七彩光芒，像是无数面棱镜将天幕上的星光分解成了一道道彩虹。空气中弥漫着一股淡淡的花香，像是薰衣草和蜂蜜混合在一起的味道。</p>
+      <div class="dialog">"咪咪，我们要去哪里呀？"</div>
+      <p>小梦忍不住问道。咪咪回头看了她一眼，金色的大眼睛里映着她的身影，然后"咪呜"了一声，继续往前走。</p>
+      <p class="narration">虽然咪咪没有说话，但小梦总觉得它好像在说——快了，快了。</p>
+      <p>又走了一会儿，水晶树开始变得稀疏起来。前方的空间逐渐开阔，空气中那股花香也越来越浓。小梦隐约看到前方有什么东西在发光——不是水晶的折射光，而是一种温暖的、橘黄色的光，像是从窗户里透出来的灯光。</p>
+      <div class="dialog">"那是……？"</div>
+      <p>小梦加快了脚步。随着距离拉近，她终于看清了——在两棵巨大的水晶树之间，有一座小木屋。</p>
+      <p>那座小木屋看起来不大，屋顶上长满了毛茸茸的苔藓和淡紫色的小花。墙壁是用一种浅棕色的木材搭建的，木纹清晰可见，散发着淡淡的木质香气。最引人注目的是那扇圆形的小窗户，橘黄色的灯光正从窗户里透出来，在暮色中显得格外温暖。</p>
+      <p class="narration">在这片奇幻的水晶森林深处，竟然有一座如此温馨的小木屋。</p>
+      <p>小梦站在小木屋前，仰头看着它。屋顶的烟囱里正冒着一缕细细的白色烟雾，在暮色中缓缓上升，像一条柔软的丝带。门廊上挂着几串用星光草编织的风铃，在微风中发出清脆悦耳的叮当声。</p>
+      <p>就在这时，木门"吱呀"一声打开了。</p>
+      <p>一位头发花白、身材矮小的老奶奶站在门口。她穿着一件深蓝色的长袍，袍子上绣着银色的星星图案。她的脸上布满了皱纹，但每一道皱纹都像是微笑留下的痕迹。一双深蓝色的眼睛温和而明亮，像是藏着整片星空。</p>
+      <div class="dialog">"哎呀，咪咪带了个小客人来呢。"</div>
+      <p>老奶奶的声音温柔得像棉花糖，软软的、甜甜的。她弯下腰，笑眯眯地看着小梦，目光中满是慈爱。</p>
+      <div class="dialog">"孩子，你一定走了很远的路吧？快进来歇歇，外面凉。"</div>
+      <p>小梦有些紧张，不知道该怎么回答。她下意识地往后退了半步，双手紧紧攥着书包带子。但咪咪蹭了蹭她的小腿，抬起头用金色的大眼睛看着她，好像在说——没关系的，她是个好人。</p>
+      <p>小梦深吸了一口气，鼓起勇气点了点头。</p>
+      <div class="dialog">"谢……谢谢奶奶。"</div>
+      <p>老奶奶笑着侧过身，让出了门口的位置。小梦低着头，小心翼翼地走进了小木屋。</p>
+      <p class="narration">门在身后轻轻关上。屋内的温暖一下子包裹住了她，像一条柔软的毯子。</p>
+      <p>屋内的布置简单而温馨。靠墙有一个壁炉，里面燃烧着淡蓝色的火焰，发出温暖的光芒。壁炉上方挂着一个老式的铜制茶壶，壶嘴正冒着白色的蒸汽。几张木质的椅子和一张小圆桌摆在屋子中央，桌上铺着一块绣着星星图案的桌布。墙角的书架上摆满了厚厚的旧书，书脊上闪烁着淡淡的光芒。而最让小梦惊讶的是——天花板上竟然也有一片星空，和外面天幕上的星光一模一样，在缓缓流动。</p>
+      <p>老奶奶让小梦坐在壁炉旁最暖和的那张椅子上，然后转身走向壁炉旁的橱柜。</p>
+      <div class="dialog">"我叫云婆婆，住在这片水晶森林里已经很久很久了。咪咪经常帮我采星光草，没想到今天还帮我带了个小朋友回来。"</div>
+      <p>云婆婆一边说，一边从橱柜里取出两个精致的陶瓷杯。杯子上画着蓝色的云朵图案，看起来古朴而可爱。</p>
+
+      <h3>场景二：星光茶与传说</h3>
+      <p>云婆婆从壁炉上取下那个铜制茶壶，往两个杯子里倒了一种液体。那液体呈现出一种奇妙的颜色——像是把星光融化在了水里，蓝白色的光点在液体中缓缓旋转流动，发出柔和的荧光。</p>
+      <p class="narration">那是小梦见过的最美丽的茶。</p>
+      <div class="dialog">"来，尝尝看。这是星光茶，用星光草和水晶露水泡的。喝一口，全身都会暖和起来哦。"</div>
+      <p>云婆婆把杯子递到小梦面前，笑容温暖得像壁炉里的火焰。小梦双手接过杯子，杯壁温热的触感让她紧绷的神经放松了一些。她低头看着杯中流动的星光，犹豫了一下，然后小心翼翼地抿了一口。</p>
+      <p class="narration">一瞬间，温暖从舌尖蔓延到了全身。</p>
+      <p>那种温暖不是热水的烫，也不是阳光的晒，而是一种从内到外的、柔和的暖。像是有人在她的心底点亮了一盏小小的灯。小梦感觉自己的疲惫、紧张和不安都在那一口茶中慢慢融化了。</p>
+      <div class="dialog">"好喝……好温暖……"</div>
+      <p>小梦的眼睛亮了起来，忍不住又喝了一大口。星光茶的味道甜甜的，带着一点点花香和薄荷的清凉，回味悠长。</p>
+      <p>云婆婆坐在对面的椅子上，也端起杯子慢慢喝着。她看着小梦喝完一杯后满足的表情，笑眯眯地又给她续了一杯。</p>
+      <div class="dialog">"好喝吧？这可是云之国最特别的茶呢。"</div>
+      <p>小梦点了点头，然后鼓起勇气问出了心中的疑问。</p>
+      <div class="dialog">"云婆婆……这里是什么地方？我……我是从很远很远的地方来的，我不知道怎么回家……"</div>
+      <p>说到最后，小梦的声音变得有些颤抖。她低下头，双手紧紧握着杯子，眼眶微微泛红。</p>
+      <p>云婆婆放下杯子，目光变得温柔而深邃。她沉默了一会儿，然后缓缓开口。</p>
+      <div class="dialog">"孩子，你现在所在的地方，叫做'云之国'。"</div>
+      <p>小梦抬起头，泪眼朦胧地看着云婆婆。</p>
+      <div class="dialog">"云之国？"</div>
+      <div class="dialog">"是的。云之国是一个存在于星光与云层之间的世界。它不属于人间，也不属于天界，而是一个独立的世界。这里的一切——水晶树、星光草、还有咪咪这样的云精灵——都是云之国独有的。"</div>
+      <p>云婆婆停顿了一下，目光投向壁炉中跳动的蓝色火焰，仿佛在回忆很久很久以前的事情。</p>
+      <div class="dialog">"很久很久以前，云之国是由一位叫做'创世者'的伟大存在创造的。创世者用星光编织了这片天空，用水晶构建了这片大地，用云朵孕育了所有的生命。那时候的云之国，是整个世界中最美丽、最和平的地方。"</div>
+      <p>小梦听得入了迷，连杯子里的星光茶都忘了喝。她的眼睛睁得大大的，琥珀棕色的瞳孔中倒映着壁炉的火光。</p>
+      <p class="narration">创世者、星光编织的天空、水晶构建的大地……这一切听起来就像她最爱的那些奇幻故事书里的情节。</p>
+      <div class="dialog">"那后来呢？发生了什么？"</div>
+      <p>小梦忍不住追问。云婆婆的表情变得凝重了一些。她轻轻叹了一口气，目光从壁炉移向了那扇圆形的小窗户。</p>
+      <div class="dialog">"后来……'暗雾'出现了。"</div>
+      <p>说到"暗雾"两个字的时候，屋内的温度似乎降低了一些。壁炉里的蓝色火焰跳动了一下，像是在回应云婆婆的情绪。</p>
+      <div class="dialog">"没有人知道暗雾从哪里来。它像一片巨大的黑色迷雾，从云之国的边缘开始蔓延，吞噬一切它触碰到的东西。被暗雾笼罩的水晶树会失去光芒，变成灰色的枯枝；被暗雾触碰的云精灵会失去活力，变得虚弱无力。"</div>
+      <p>云婆婆的声音越来越低沉，像是在讲述一段不愿回忆的往事。</p>
+      <div class="dialog">"创世者在暗雾出现后不久就消失了。有人说创世者为了封印暗雾耗尽了力量，化作了天幕上的星光；也有人说创世者只是沉睡了，等待着某一天被唤醒。但不管怎样，自从创世者消失后，云之国就再也没有人能够阻止暗雾的蔓延了。"</div>
+      <p>小梦听得心都揪了起来。她紧紧握着杯子，指节因为用力而微微发白。</p>
+      <div class="dialog">"那……现在暗雾还在蔓延吗？"</div>
+      <p>云婆婆没有直接回答。她只是缓缓站起身来，走到了那扇圆形的小窗户前。她伸出布满皱纹的手，轻轻推开了窗户。</p>
+      <p class="narration">窗外，水晶森林的暮色中，远处的天际线上，有一团浓重的黑色雾气正在缓缓逼近。</p>
+      <p>那团黑色雾气像一头沉睡的巨兽，翻涌着、膨胀着，偶尔伸出几条黑色的触须，试探性地向水晶森林的方向延伸。在它的边缘，原本闪烁着七彩光芒的水晶树正在一株一株地失去光泽，变成灰暗的枯影。</p>
+      <p>小梦看到这一幕，心脏猛地一缩。</p>
+      <div class="dialog">"那就是……暗雾？"</div>
+      <p>她的声音有些发抖。云婆婆缓缓点了点头，关上了窗户。</p>
+
+      <h3>场景三：星之光觉醒</h3>
+      <p>云婆婆重新坐回了椅子上。她看着小梦，目光中带着一种复杂的情绪——既有慈爱，也有忧虑，还有一丝若有若无的希望。</p>
+      <div class="dialog">"孩子，你叫什么名字？"</div>
+      <div class="dialog">"我叫……林小梦。"</div>
+      <div class="dialog">"小梦……好名字。"</div>
+      <p>云婆婆微笑着点了点头，然后沉默了好一会儿。壁炉里的蓝色火焰安静地跳动着，铜茶壶发出轻轻的咕嘟声，窗外偶尔传来水晶树叶碰撞的叮当声。整个小木屋安静得只听得见心跳的声音。</p>
+      <p>终于，云婆婆再次开口了。这一次，她的声音比之前更加认真、更加郑重。</p>
+      <div class="dialog">"小梦，我有一件很重要的事情要告诉你。"</div>
+      <p>小梦放下杯子，挺直了小小的身板，认真地看向云婆婆。</p>
+      <div class="dialog">"你……你身上拥有一种非常特殊的力量。这种力量叫做'星之光'。"</div>
+      <p>小梦眨了眨眼睛，一时没有反应过来。</p>
+      <div class="dialog">"星之光？"</div>
+      <div class="dialog">"是的。星之光是创世者留下的最强大的力量。它拥有驱散暗雾、净化黑暗的能力。在创世者消失之后，星之光就沉寂了，再也没有人能够使用它。"</div>
+      <p>云婆婆顿了顿，目光深深地注视着小梦。</p>
+      <div class="dialog">"但是今天……当咪咪带你来到这里的时候，我感受到了星之光的气息。那种气息非常微弱，但它确实存在——就在你的身上。"</div>
+      <p>小梦呆呆地坐在椅子上，大脑一片空白。她？拥有特殊的力量？星之光？这怎么可能？她只是一个普通的小学二年级女生啊！</p>
+      <div class="dialog">"我……我不可能有什么特殊力量啊……我只是一个普通的小学生……"</div>
+      <p>小梦的声音越来越小，头也越垂越低。她觉得自己一定是听错了，或者云婆婆认错了人。</p>
+      <p>但就在这时，一件奇怪的事情发生了。</p>
+      <p class="narration">小梦的右手手背上，突然浮现出一个淡淡的、蓝白色的光点。</p>
+      <p>那个光点起初只有针尖大小，但很快就开始扩大，形成了一个小小的星形图案。星形图案发出柔和的蓝白色光芒，和星光茶中流动的光芒一模一样。</p>
+      <div class="dialog">"这……这是什么！？"</div>
+      <p>小梦惊叫着把手缩了回去，但那个星形图案并没有消失，反而越来越亮。光芒从她的手背蔓延到了指尖，然后是手腕，然后是整只手。蓝白色的星光从她的手指间溢出，像液态的光一样缓缓流淌。</p>
+      <p>咪咪在一旁兴奋地蹦了起来，"咪呜咪呜"地叫着，头顶的叶子天线疯狂地摇晃，发出比平时亮了好几倍的绿色荧光。</p>
+      <p>云婆婆的眼眶微微泛红。她伸出颤抖的手，轻轻握住了小梦发光的小手。</p>
+      <div class="dialog">"真的是星之光……这么多年了……终于又出现了……"</div>
+      <p>云婆婆的声音带着一丝哽咽。她抬起头，用深蓝色的眼睛看着小梦，目光中满是激动和感慨。</p>
+      <div class="dialog">"小梦，你并不是普通人。你来到云之国，并不是偶然。也许你自己还不知道，但你身上承载着拯救这个世界的希望。"</div>
+      <p>小梦看着自己发光的手，又看了看窗外那团正在逼近的暗雾，心中涌起了一种复杂的情绪——害怕、困惑、不安，但同时，也有一种说不清道不明的……使命感。</p>
+      <p>就在这时，窗外突然传来一声沉闷的轰鸣。小梦转头看向窗户，发现那团暗雾比刚才更近了——它已经蔓延到了水晶森林的边缘，最近的一条黑色触须距离小木屋只有不到百米的距离。</p>
+      <p>木屋的墙壁微微震动了一下。壁炉里的蓝色火焰猛烈地跳动了几下，铜茶壶发出了刺耳的嗡鸣声。咪咪紧张地缩到了小梦的脚边，全身的毛发都竖了起来。</p>
+      <div class="dialog">"暗雾……比预想的还要快。"</div>
+      <p>云婆婆站起身来，走到窗前。她的表情变得严峻，但声音依然平静。</p>
+      <div class="dialog">"小梦，看来我们没时间慢慢解释了。暗雾正在加速蔓延，如果它到达云之国的中心——那里住着成千上万的云精灵和水晶居民——后果不堪设想。"</div>
+      <p>小梦看着窗外越来越近的暗雾，心脏砰砰直跳。恐惧像冰水一样灌入了她的四肢，让她浑身发冷。她想回家，想回到爸爸妈妈身边，想回到那个虽然普通但安全的世界。</p>
+      <p>但是——</p>
+      <p>她想起了咪咪。这只圆滚滚的小精灵，在她最害怕的时候出现，用毛茸茸的身体蹭她的手，带她穿过水晶森林，带她来到这个温暖的小木屋。</p>
+      <p>她想起了云婆婆。这位慈祥的老奶奶，用热腾腾的星光茶温暖了她冰冷的手，用温柔的故事告诉她这个世界的过去。</p>
+      <p>她想起了那些水晶树——那些被暗雾触碰后就会失去光芒、变成灰色枯枝的美丽的水晶树。</p>
+      <p>还有那些云精灵——那些像咪咪一样可爱的、会发光的小生物们。</p>
+      <p class="narration">如果她什么也不做，这一切都会消失吗？</p>
+      <p>小梦低着头，看着自己右手手背上那个还在微微发光的星形图案。光芒很微弱，但它确实存在——温暖、柔和，像一颗小小的星星。</p>
+      <p>小梦深吸了一口气。</p>
+      <p>然后，她抬起头，看向云婆婆。她的眼睛里还带着泪光，但目光已经变得坚定。</p>
+      <div class="dialog">"云婆婆，我……我虽然不知道自己能不能做到，但是……"</div>
+      <p>小梦的声音有些颤抖，但她努力让自己说得更清楚。</p>
+      <div class="dialog">"但是，如果我的力量真的能帮助大家的话……我愿意试试。"</div>
+      <p>云婆婆看着小梦，深蓝色的眼睛里映着壁炉的火光和小梦手背上那微弱但坚定的星光。她沉默了好一会儿，然后缓缓露出了一个欣慰的微笑。</p>
+      <div class="dialog">"好孩子。"</div>
+      <p>云婆婆走过来，轻轻地把小梦抱在了怀里。她的怀抱温暖而柔软，像棉花糖一样。小梦闻到了云婆婆身上淡淡的草药香和星光茶的甜味，鼻子一酸，眼泪终于忍不住流了下来。</p>
+      <div class="dialog">"别怕，别怕。不管发生什么，婆婆都会陪着你的。"</div>
+      <p>小梦趴在云婆婆的肩膀上，哭了好一会儿。咪咪跳到了她的膝盖上，用毛茸茸的脑袋蹭着她的手心，发出温柔的"咪呜"声。</p>
+      <p>哭完之后，小梦觉得心里轻松了很多。她擦了擦眼泪，不好意思地笑了笑。</p>
+      <div class="dialog">"对不起，我哭了……"</div>
+      <div class="dialog">"哭出来就好。能哭出来的孩子，才是勇敢的孩子。"</div>
+      <p>云婆婆笑着摸了摸小梦的头，然后从壁炉旁的橱柜里取出了一条柔软的毯子。</p>
+      <div class="dialog">"好了，今天已经不早了。你的力量才刚刚觉醒，还需要时间来成长。今晚先好好休息，明天我们再慢慢商量接下来该怎么做。"</div>
+      <p>小梦点了点头。确实，她觉得自己整个人都像被抽空了一样，疲惫得眼皮都在打架。云婆婆在壁炉旁铺好了毯子，又给她倒了一杯温热的星光茶。</p>
+      <p>小梦躺在柔软的毯子上，头顶是缓缓流动的星光天幕，耳边是壁炉里蓝色火焰轻轻的噼啪声和咪咪均匀的呼吸声。屋外的暗雾似乎暂时停下了脚步，水晶森林恢复了宁静。</p>
+      <p class="narration">在云婆婆的小木屋里，被星光茶温暖着，被云婆婆和咪咪陪伴着，小梦慢慢地闭上了眼睛。</p>
+      <p>在意识模糊的最后一刻，她看到了自己右手手背上的星形图案——它正在黑暗中安静地发着光，像一颗小小的、永不熄灭的星星。</p>
+      <p class="narration">明天，又会是怎样的冒险呢？</p>
+      <p class="narration">不管怎样——她不会再害怕了。</p>
+    </div>
+  </section>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- ====== 分镜脚本 ====== -->
+  <section id="storyboard">
+    <h2><span class="num">4</span> 完整分镜脚本</h2>
+    <p>本集共38页，约220个镜头。以下为核心场景的分镜脚本。</p>
+
+    <h3>场景一：前往小屋（第1-12页）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>页</th><th>镜头</th><th>画面描述</th><th>文案/对白</th><th>情绪</th></tr></thead>
+        <tbody>
+          <tr><td>P1</td><td>1</td><td>大远景：水晶森林暮色全景，天幕星光闪烁</td><td>旁白："水晶森林的暮色渐渐浓了。"</td><td>宁静梦幻</td></tr>
+          <tr><td>P1</td><td>2</td><td>中景：咪咪走在前面，叶子天线发光照亮道路</td><td>旁白："咪咪走在前面，像一盏小小的灯笼。"</td><td>温暖</td></tr>
+          <tr><td>P1</td><td>3</td><td>全景：小梦跟在咪咪身后，踩着发光苔藓</td><td>小梦："咪咪，我们要去哪里呀？"</td><td>好奇</td></tr>
+          <tr><td>P1</td><td>4</td><td>近景：咪咪回头，金色大眼映着小梦身影</td><td>咪咪："咪呜~"</td><td>温馨</td></tr>
+          <tr><td>P2</td><td>1</td><td>远景：水晶树变稀疏，前方出现橘黄色光芒</td><td>小梦："那是……？"</td><td>期待</td></tr>
+          <tr><td>P2</td><td>2</td><td>中景：小梦加快脚步，表情从好奇变为惊喜</td><td>旁白："在两棵巨大的水晶树之间，有一座小木屋。"</td><td>惊喜</td></tr>
+          <tr><td>P2</td><td>3</td><td>全景：小木屋全貌——苔藓屋顶、圆形窗户、星光风铃</td><td>旁白："烟囱冒着白烟，风铃叮当作响。"</td><td>温暖</td></tr>
+          <tr><td>P2</td><td>4</td><td>特写：圆形窗户透出橘黄色灯光</td><td>（无对白，画面传达温馨感）</td><td>温馨</td></tr>
+          <tr><td>P3</td><td>1</td><td>中景：木门"吱呀"打开，云婆婆出现在门口</td><td>云婆婆："哎呀，咪咪带了个小客人来呢。"</td><td>温暖</td></tr>
+          <tr><td>P3</td><td>2</td><td>近景：云婆婆弯腰微笑，深蓝色眼睛充满慈爱</td><td>云婆婆："孩子，快进来歇歇，外面凉。"</td><td>慈爱</td></tr>
+          <tr><td>P3</td><td>3</td><td>中景：小梦紧张后退，咪咪蹭她小腿安慰</td><td>小梦（内心）："好紧张……"</td><td>紧张</td></tr>
+          <tr><td>P3</td><td>4</td><td>近景：小梦鼓起勇气点头，低着头走进小屋</td><td>小梦："谢……谢谢奶奶。"</td><td>勇气</td></tr>
+          <tr><td>P4</td><td>1</td><td>全景：屋内全貌——壁炉蓝火焰、铜茶壶、星空天花板</td><td>旁白："屋内的温暖一下子包裹住了她。"</td><td>温暖治愈</td></tr>
+          <tr><td>P4</td><td>2</td><td>中景：云婆婆让小梦坐在壁炉旁最暖的椅子上</td><td>云婆婆："我叫云婆婆，住在这里很久了。"</td><td>亲切</td></tr>
+          <tr><td>P4</td><td>3</td><td>近景：云婆婆从橱柜取出两个星星图案陶瓷杯</td><td>（无对白，画面传达生活气息）</td><td>温馨</td></tr>
+          <tr><td>P4</td><td>4</td><td>特写：咪咪跳上小梦膝盖，蜷成一团</td><td>咪咪："咪呜~"</td><td>治愈</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>场景二：星光茶与传说（第13-24页）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>页</th><th>镜头</th><th>画面描述</th><th>文案/对白</th><th>情绪</th></tr></thead>
+        <tbody>
+          <tr><td>P13</td><td>1</td><td>特写：铜茶壶往杯中倒星光茶，蓝白色光点旋转</td><td>旁白："那是小梦见过的最美丽的茶。"</td><td>惊叹</td></tr>
+          <tr><td>P13</td><td>2</td><td>近景：云婆婆递杯子，笑容温暖</td><td>云婆婆："来，尝尝看。这是星光茶。"</td><td>温暖</td></tr>
+          <tr><td>P13</td><td>3</td><td>特写：小梦双手捧杯，杯中星光流动</td><td>小梦（内心）："好漂亮……"</td><td>好奇</td></tr>
+          <tr><td>P13</td><td>4</td><td>近景：小梦小心翼翼地抿了一口，表情变化</td><td>小梦："好喝……好温暖……"</td><td>惊喜温暖</td></tr>
+          <tr><td>P14</td><td>1</td><td>中景：小梦眼睛发亮，又喝一大口</td><td>旁白："温暖从舌尖蔓延到了全身。"</td><td>满足</td></tr>
+          <tr><td>P14</td><td>2</td><td>近景：云婆婆笑着又给小梦续了一杯</td><td>云婆婆："好喝吧？这可是云之国最特别的茶。"</td><td>温馨</td></tr>
+          <tr><td>P14</td><td>3</td><td>中景：小梦鼓起勇气提问，声音微微颤抖</td><td>小梦："云婆婆……这里是什么地方？"</td><td>不安</td></tr>
+          <tr><td>P14</td><td>4</td><td>近景：小梦低头握杯，眼眶泛红</td><td>小梦："我不知道怎么回家……"</td><td>悲伤</td></tr>
+          <tr><td>P15</td><td>1</td><td>近景：云婆婆目光温柔深邃，缓缓开口</td><td>云婆婆："你所在的地方，叫做'云之国'。"</td><td>庄重</td></tr>
+          <tr><td>P15</td><td>2</td><td>中景：小梦抬头泪眼看向云婆婆</td><td>小梦："云之国？"</td><td>惊讶</td></tr>
+          <tr><td>P15</td><td>3</td><td>远景：云之国全景想象图——星光天空、水晶大地</td><td>云婆婆："云之国存在于星光与云层之间。"</td><td>壮观</td></tr>
+          <tr><td>P15</td><td>4</td><td>中景：云婆婆目光投向壁炉，回忆往事</td><td>云婆婆："很久很久以前，创世者创造了这个世界。"</td><td>怀念</td></tr>
+          <tr><td>P16</td><td>1</td><td>大远景：创世者编织星光的壮丽画面</td><td>云婆婆："创世者用星光编织了天空。"</td><td>壮观震撼</td></tr>
+          <tr><td>P16</td><td>2</td><td>远景：创世者构建水晶大地，云朵孕育生命</td><td>云婆婆："用水晶构建了大地，用云朵孕育了生命。"</td><td>神圣</td></tr>
+          <tr><td>P16</td><td>3</td><td>中景：小梦听得入迷，眼睛睁大</td><td>小梦："那后来呢？发生了什么？"</td><td>好奇</td></tr>
+          <tr><td>P16</td><td>4</td><td>近景：云婆婆表情变得凝重，叹气</td><td>云婆婆："后来……'暗雾'出现了。"</td><td>沉重</td></tr>
+          <tr><td>P17</td><td>1</td><td>大远景：暗雾从云之国边缘蔓延的壮观画面</td><td>云婆婆："没有人知道暗雾从哪里来。"</td><td>恐怖</td></tr>
+          <tr><td>P17</td><td>2</td><td>中景：水晶树被暗雾触碰后失去光芒变灰</td><td>云婆婆："被暗雾笼罩的水晶树会失去光芒。"</td><td>悲伤</td></tr>
+          <tr><td>P17</td><td>3</td><td>近景：云精灵被暗雾影响变得虚弱</td><td>云婆婆："被暗雾触碰的云精灵会失去活力。"</td><td>心疼</td></tr>
+          <tr><td>P17</td><td>4</td><td>中景：云婆婆站起走向窗户，缓缓推开</td><td>（无对白，画面传达沉重感）</td><td>担忧</td></tr>
+          <tr><td>P18</td><td>1</td><td>远景：窗外远处天际线上黑色雾气缓缓逼近</td><td>旁白："窗外，暗雾正在逼近。"</td><td>震撼恐惧</td></tr>
+          <tr><td>P18</td><td>2</td><td>特写：暗雾边缘水晶树一株株失去光泽</td><td>（无对白，画面传达危机感）</td><td>紧张</td></tr>
+          <tr><td>P18</td><td>3</td><td>近景：小梦看到暗雾，心脏猛缩</td><td>小梦："那就是……暗雾？"</td><td>恐惧</td></tr>
+          <tr><td>P18</td><td>4</td><td>中景：云婆婆缓缓关上窗户，表情严峻</td><td>（无对白，画面传达紧迫感）</td><td>沉重</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>场景三：星之光觉醒（第25-38页）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>页</th><th>镜头</th><th>画面描述</th><th>文案/对白</th><th>情绪</th></tr></thead>
+        <tbody>
+          <tr><td>P25</td><td>1</td><td>近景：云婆婆重新坐下，目光复杂地看着小梦</td><td>云婆婆："孩子，你叫什么名字？"</td><td>郑重</td></tr>
+          <tr><td>P25</td><td>2</td><td>近景：小梦挺直身板认真回答</td><td>小梦："我叫……林小梦。"</td><td>认真</td></tr>
+          <tr><td>P25</td><td>3</td><td>特写：云婆婆深蓝色眼睛注视小梦</td><td>云婆婆："你身上拥有一种特殊的力量——星之光。"</td><td>郑重</td></tr>
+          <tr><td>P25</td><td>4</td><td>近景：小梦呆住，表情从困惑到不敢相信</td><td>小梦："星之光？"</td><td>震惊</td></tr>
+          <tr><td>P26</td><td>1</td><td>中景：云婆婆讲述星之光的来历</td><td>云婆婆："星之光是创世者留下的最强大的力量。"</td><td>庄重</td></tr>
+          <tr><td>P26</td><td>2</td><td>近景：小梦摇头，声音越来越小</td><td>小梦："我只是一个普通的小学生……"</td><td>自我怀疑</td></tr>
+          <tr><td>P26</td><td>3</td><td>特写：小梦右手手背浮现蓝白色光点</td><td>旁白："就在这时，一件奇怪的事情发生了。"</td><td>神秘</td></tr>
+          <tr><td>P26</td><td>4</td><td>特写：光点扩大为星形图案，蓝白色光芒绽放</td><td>小梦："这……这是什么！？"</td><td>震惊</td></tr>
+          <tr><td>P27</td><td>1</td><td>近景：星光从小梦手指间溢出，像液态光流淌</td><td>（无对白，画面传达震撼感）</td><td>壮观</td></tr>
+          <tr><td>P27</td><td>2</td><td>中景：咪咪兴奋蹦跳，叶子天线疯狂摇晃发光</td><td>咪咪："咪呜咪呜！"</td><td>兴奋</td></tr>
+          <tr><td>P27</td><td>3</td><td>近景：云婆婆握住小梦发光的手，眼眶泛红</td><td>云婆婆："真的是星之光……终于又出现了……"</td><td>感动</td></tr>
+          <tr><td>P27</td><td>4</td><td>中景：云婆婆告诉小梦她的使命</td><td>云婆婆："你身上承载着拯救这个世界的希望。"</td><td>庄重</td></tr>
+          <tr><td>P28</td><td>1</td><td>特写：窗外传来轰鸣，暗雾更近了</td><td>音效：轰鸣声</td><td>紧张</td></tr>
+          <tr><td>P28</td><td>2</td><td>远景：暗雾蔓延到水晶森林边缘，黑色触须逼近</td><td>云婆婆："暗雾比预想的还要快。"</td><td>紧迫</td></tr>
+          <tr><td>P28</td><td>3</td><td>中景：壁炉火焰跳动，茶壶嗡鸣，咪咪毛发竖起</td><td>（无对白，画面传达危机感）</td><td>恐惧</td></tr>
+          <tr><td>P28</td><td>4</td><td>近景：小梦看着窗外暗雾，浑身发冷</td><td>小梦（内心）："好可怕……我想回家……"</td><td>恐惧</td></tr>
+          <tr><td>P29</td><td>1</td><td>特写：小梦脑海中闪过咪咪蹭手的画面</td><td>旁白："她想起了咪咪。"</td><td>回忆</td></tr>
+          <tr><td>P29</td><td>2</td><td>特写：小梦脑海中闪过云婆婆递茶的画面</td><td>旁白："她想起了云婆婆。"</td><td>回忆</td></tr>
+          <tr><td>P29</td><td>3</td><td>中景：小梦低头看着手背上的星形图案</td><td>旁白："如果她什么也不做，这一切都会消失吗？"</td><td>挣扎</td></tr>
+          <tr><td>P29</td><td>4</td><td>近景：小梦深吸气，抬头看向云婆婆，目光坚定</td><td>小梦："如果我的力量能帮助大家……我愿意试试。"</td><td>坚定</td></tr>
+          <tr><td>P30</td><td>1</td><td>近景：云婆婆欣慰微笑，抱住小梦</td><td>云婆婆："好孩子。"</td><td>感动</td></tr>
+          <tr><td>P30</td><td>2</td><td>中景：小梦趴在云婆婆肩上哭泣</td><td>小梦（哭泣）</td><td>释放</td></tr>
+          <tr><td>P30</td><td>3</td><td>近景：咪咪蹭小梦手心安慰</td><td>咪咪："咪呜~"</td><td>治愈</td></tr>
+          <tr><td>P30</td><td>4</td><td>中景：小梦擦眼泪不好意思地笑</td><td>小梦："对不起，我哭了……"</td><td>释然</td></tr>
+          <tr><td>P31</td><td>1</td><td>近景：云婆婆摸小梦头，取出毯子</td><td>云婆婆："能哭出来的孩子，才是勇敢的孩子。"</td><td>温暖</td></tr>
+          <tr><td>P31</td><td>2</td><td>中景：云婆婆在壁炉旁铺好毯子</td><td>云婆婆："今晚先好好休息，明天再商量。"</td><td>安心</td></tr>
+          <tr><td>P31</td><td>3</td><td>近景：小梦躺在毯子上，头顶星空天幕</td><td>旁白："被星光茶温暖着，被陪伴着。"</td><td>宁静</td></tr>
+          <tr><td>P31</td><td>4</td><td>特写：小梦右手手背星形图案在黑暗中发光</td><td>旁白："明天，又会是怎样的冒险呢？"</td><td>希望</td></tr>
+          <tr><td>P32-P38</td><td>—</td><td>过渡与结尾页：小梦安然入睡→梦境画面→暗雾在远处停驻→咪咪守在小梦身边→云婆婆望着窗外沉思→星空天幕缓缓流动→渐暗浮现文字</td><td>旁白："不管怎样——她不会再害怕了。/ 第2集 完 / 下集预告：云朵村的少年"</td><td>宁静→余韵</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- ====== 公众号推广短文 ====== -->
+  <section id="article">
+    <h2><span class="num">5</span> 公众号推广短文</h2>
+    <div class="article-card">
+      <h3>一杯星光茶，温暖了异世界的夜晚</h3>
+      <p>你有没有想象过，在一片由水晶构成的森林深处，有一座温暖的小木屋？屋子里壁炉正烧着蓝色的火焰，一位慈祥的老奶奶端来一杯会发光的茶——那茶里有星星在流动，喝一口，全身都会暖和起来。</p>
+      <p>今天，《星梦奇缘 · 穿越云之国》第2集正式上线。这一集，我们跟随小梦和咪咪的脚步，走进水晶森林最深处，遇见了<mark class="key">云婆婆</mark>——一位守护着古老秘密的神秘老人。</p>
+
+      <h4>精彩看点</h4>
+      <p>本集最让人期待的，莫过于那杯传说中的<mark class="key">"星光茶"</mark>。用星光草和水晶露水泡制，杯中星光流动，喝下去温暖从舌尖蔓延到全身。这杯茶不仅温暖了小梦冰冷的身体，更温暖了她独自在异世界的不安与恐惧。</p>
+      <p>而云婆婆讲述的<mark class="key">云之国古老传说</mark>，更是揭开了这个世界最深层的秘密——创世者用星光编织天空、用水晶构建大地的壮丽过往，以及神秘"暗雾"的突然降临。这段传说不仅丰富了世界观，也为整个故事埋下了重要的伏笔。</p>
+
+      <h4>角色互动亮点</h4>
+      <p><mark class="key">小梦与咪咪</mark>的互动在本集更加自然默契。咪咪带路时一晃一晃的叶子天线、紧张时竖起的毛发、安慰小梦时温柔的蹭蹭——每一个细节都让人忍不住想伸手摸摸这只圆滚滚的小精灵。</p>
+      <p><mark class="key">小梦与云婆婆</mark>的初次相遇则充满了跨世代的温暖。云婆婆没有因为小梦是个外来者而排斥她，反而用最朴素的方式——一杯热茶、一个拥抱、一句"好孩子"——给了这个异世界的小女孩最需要的关怀。</p>
+      <p>而本集最大的情感爆发点，是<mark class="key">小梦的决心</mark>。一个8岁的女孩，在恐惧和勇气之间挣扎之后，最终选择面对——"如果我的力量能帮助大家，我愿意试试。"这句话从一个孩子的口中说出来，比任何豪言壮语都更有力量。</p>
+
+      <h4>下集预告</h4>
+      <p>第3集<mark class="key">"云朵村的少年"</mark>——小梦在云婆婆的指引下，将前往云之国的居民聚居地"云朵村"。在那里，她会遇到一位同龄的少年——一个看起来冷漠寡言、内心却藏着深深秘密的云之国男孩。他们之间会发生怎样的故事？暗雾的威胁是否会进一步加剧？小梦的星之光力量又将如何成长？</p>
+      <p>一切答案，尽在下集。</p>
+      <p style="text-align:center;margin-top:1.5rem;color:var(--accent);font-weight:700;">敬请期待 第3集：云朵村的少年</p>
+    </div>
+  </section>
+
+</article>
+
+<footer>
+  <p>《星梦奇缘 · 穿越云之国》第2集 | 治愈系长篇连载漫画</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;">Generated by Trae Work &copy; 2026</p>
+</footer>
+
+</body>
+</html>
